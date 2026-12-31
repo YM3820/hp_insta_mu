@@ -16,6 +16,7 @@
     if (block.dataset.embedState !== 'loading') return;
     block.dataset.embedState = 'failed';
     block._embedObserver?.disconnect();
+    block._embedResizeObserver?.disconnect();
     window.clearTimeout(block._embedTimer);
     clearStatus(block);
     const status = document.createElement('p');
@@ -27,6 +28,20 @@
   const finishEmbed = (block, frame) => {
     if (block.dataset.embedState !== 'loading') return;
     if (!frame.hasAttribute('title')) frame.setAttribute('title', 'Instagramの投稿');
+    const wrapper = block.closest('.embed-wrap');
+    const fitFrame = () => {
+      const frameWidth = frame.offsetWidth;
+      const frameHeight = frame.offsetHeight;
+      if (!wrapper || frameWidth < 1 || frameHeight < 1) return;
+      const scale = Math.min(1, wrapper.clientWidth / frameWidth, wrapper.clientHeight / frameHeight);
+      frame.style.setProperty('--embed-scale', String(scale));
+    };
+    fitFrame();
+    if ('ResizeObserver' in window) {
+      block._embedResizeObserver = new ResizeObserver(fitFrame);
+      block._embedResizeObserver.observe(frame);
+      if (wrapper) block._embedResizeObserver.observe(wrapper);
+    }
     block.dataset.embedState = 'ready';
     block._embedObserver?.disconnect();
     window.clearTimeout(block._embedTimer);

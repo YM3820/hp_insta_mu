@@ -158,10 +158,24 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .post-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 10px 0 0; font-size: 14px; font-weight: 700; line-height: 1.6; }
 .post-title { max-width: 38em; margin: 10px 0 0; font-size: 16px; line-height: 1.7; overflow-wrap: anywhere; }
 .preview-data-label { max-width: 38em; margin: 8px 0 0; font-size: 12px; font-weight: 700; line-height: 1.6; }
-.embed-wrap { width: 100%; max-width: 540px; }
-.js-embed { width: 100% !important; min-width: 0 !important; max-width: 540px !important; margin: 0 !important; }
-.js-embed.is-loading { min-height: 480px; }
-.js-embed.instagram-media { width: 100% !important; min-width: 0 !important; max-width: 540px !important; margin: 0 !important; }
+.embed-wrap {
+  position: relative;
+  width: min(100%, 326px);
+  height: 480px;
+  overflow: hidden;
+}
+.js-embed { position: static !important; width: 100% !important; min-width: 0 !important; max-width: 326px !important; margin: 0 !important; }
+.js-embed.instagram-media { width: 100% !important; min-width: 0 !important; max-width: 326px !important; margin: 0 !important; }
+.js-embed iframe {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  width: 326px !important;
+  max-width: none !important;
+  transform: translate(-50%, -50%) scale(var(--embed-scale, 1)) !important;
+  transform-origin: center center !important;
+}
+.js-embed.is-loading iframe, .js-embed.embed-failed iframe { visibility: hidden; }
 .embed-link {
   display: block;
   min-height: 52px;
